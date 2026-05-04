@@ -9,13 +9,18 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            RulesAndFoldersView()
+                .tabItem {
+                    Label("Rules & Folders", systemImage: "list.bullet")
+                }
+
+            ActionLogView()
+                .tabItem {
+                    Label("Action Log", systemImage: "clock")
+                }
         }
-        .padding()
+        .frame(minWidth: 600, minHeight: 500)
     }
 }
 
